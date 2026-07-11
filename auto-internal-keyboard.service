@@ -1,0 +1,32 @@
+[Unit]
+Description=Disable internal keyboard while an external keyboard is connected
+Documentation=man:udevadm(8) man:evtest(1)
+After=systemd-udevd.service
+Requires=systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/auto-internal-keyboard.sh run
+
+Restart=on-failure
+RestartSec=2
+
+KillMode=control-group
+TimeoutStopSec=5
+
+User=root
+Group=root
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target
